@@ -11,7 +11,7 @@ type ScreenContentProps = {
 
 export const ScreenContent = ({ title, path, children }: ScreenContentProps) => {
   return (
-    <View className="flex justify-center  items-center">
+    <View className="flex items-center  justify-center">
       <EditScreenInfo path={path} />
       {children}
     </View>

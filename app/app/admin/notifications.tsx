@@ -24,41 +24,47 @@ export default function BroadcastNotificationScreen() {
             setTitle('');
             setMessage('');
             router.back();
-          }
-        }
+          },
+        },
       ]
     );
   };
 
   return (
-    <ScrollView className="flex-1 bg-[#0F0F12] pt-12" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
+    <ScrollView
+      className="flex-1 bg-[#0F0F12] pt-12"
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: 40 }}>
       {/* Header */}
-      <View className="flex-row items-center px-4 mb-6">
+      <View className="mb-6 flex-row items-center px-4">
         <TouchableOpacity
-          onPress={() => router.canGoBack() ? router.back() : router.replace('/admin-panel')}
-          className="w-10 h-10 bg-[#16161A] border border-gray-800 rounded-full items-center justify-center mr-3 web-hover-button"
-        >
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/admin-panel'))}
+          className="web-hover-button mr-3 h-10 w-10 items-center justify-center rounded-full border border-gray-800 bg-[#16161A]">
           <MaterialCommunityIcons name="arrow-left" size={20} color="white" />
         </TouchableOpacity>
         <View className="flex-1">
           <Text className="text-xl font-bold text-white">Broadcaster Panel</Text>
-          <Text className="text-gray-500 text-xs mt-0.5">Send global push notifications</Text>
+          <Text className="mt-0.5 text-xs text-gray-500">Send global push notifications</Text>
         </View>
       </View>
 
       {/* Target Selector */}
-      <View className="px-4 mb-6">
-        <Text className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-3">Target Audience</Text>
+      <View className="mb-6 px-4">
+        <Text className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-400">
+          Target Audience
+        </Text>
         <View className="flex-row justify-between space-x-2">
           {(['All', 'Attendee', 'Organizer'] as const).map((role) => (
             <TouchableOpacity
               key={role}
               onPress={() => setTargetRole(role)}
-              className={`flex-grow py-3 rounded-xl items-center border ${
-                targetRole === role ? 'bg-[#6366F1] border-[#6366F1]' : 'bg-[#16161A] border-gray-800'
-              } mr-1`}
-            >
-              <Text className={`text-xs font-bold ${targetRole === role ? 'text-white' : 'text-gray-400'}`}>
+              className={`flex-grow items-center rounded-xl border py-3 ${
+                targetRole === role
+                  ? 'border-[#6366F1] bg-[#6366F1]'
+                  : 'border-gray-800 bg-[#16161A]'
+              } mr-1`}>
+              <Text
+                className={`text-xs font-bold ${targetRole === role ? 'text-white' : 'text-gray-400'}`}>
                 {role}
               </Text>
             </TouchableOpacity>
@@ -67,15 +73,17 @@ export default function BroadcastNotificationScreen() {
       </View>
 
       {/* Form Details */}
-      <View className="px-4 space-y-4">
-        <Text className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">Notification Details</Text>
-        
+      <View className="space-y-4 px-4">
+        <Text className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400">
+          Notification Details
+        </Text>
+
         <TextInput
           placeholder="Notification Title (e.g. Scheduled Maintenance)"
           placeholderTextColor="#4B5563"
           value={title}
           onChangeText={setTitle}
-          className="bg-[#16161A] border border-gray-800 rounded-xl px-4 py-3 text-white text-sm mb-3"
+          className="mb-3 rounded-xl border border-gray-800 bg-[#16161A] px-4 py-3 text-sm text-white"
         />
 
         <TextInput
@@ -85,17 +93,16 @@ export default function BroadcastNotificationScreen() {
           onChangeText={setMessage}
           multiline
           numberOfLines={5}
-          className="bg-[#16161A] border border-gray-800 rounded-xl px-4 py-3 text-white text-sm mb-6 h-32 textAlignVertical"
+          className="textAlignVertical mb-6 h-32 rounded-xl border border-gray-800 bg-[#16161A] px-4 py-3 text-sm text-white"
           style={{ textAlignVertical: 'top' }}
         />
 
         <TouchableOpacity
           onPress={handleBroadcast}
-          className="bg-[#6366F1] py-4 rounded-xl items-center shadow-lg shadow-[#6366F1]/30"
-        >
+          className="items-center rounded-xl bg-[#6366F1] py-4 shadow-lg shadow-[#6366F1]/30">
           <View className="flex-row items-center">
             <MaterialCommunityIcons name="send" size={18} color="white" className="mr-2" />
-            <Text className="text-white font-bold text-base ml-2">Broadcast Push Notification</Text>
+            <Text className="ml-2 text-base font-bold text-white">Broadcast Push Notification</Text>
           </View>
         </TouchableOpacity>
       </View>

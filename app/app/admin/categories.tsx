@@ -17,81 +17,74 @@ export default function CategoryManagementScreen() {
       return;
     }
     const newId = newName.toLowerCase().replace(/\s+/g, '-');
-    setCategories(prev => [
-      ...prev,
-      { id: newId, name: newName, icon: newIcon, count: 0 }
-    ]);
+    setCategories((prev) => [...prev, { id: newId, name: newName, icon: newIcon, count: 0 }]);
     setNewName('');
     setShowAddForm(false);
     Alert.alert('Success', 'Category added.');
   };
 
   const handleDelete = (id: string, name: string) => {
-    Alert.alert(
-      'Delete Category',
-      `Are you sure you want to delete ${name}?`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: () => {
-            setCategories(prev => prev.filter(c => c.id !== id));
-            Alert.alert('Deleted', `${name} category deleted.`);
-          }
-        }
-      ]
-    );
+    Alert.alert('Delete Category', `Are you sure you want to delete ${name}?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => {
+          setCategories((prev) => prev.filter((c) => c.id !== id));
+          Alert.alert('Deleted', `${name} category deleted.`);
+        },
+      },
+    ]);
   };
 
   return (
-    <ScrollView className="flex-1 bg-[#0F0F12] pt-12" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
+    <ScrollView
+      className="flex-1 bg-[#0F0F12] pt-12"
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: 40 }}>
       {/* Header */}
-      <View className="flex-row justify-between items-center px-4 mb-6">
+      <View className="mb-6 flex-row items-center justify-between px-4">
         <View className="flex-row items-center">
           <TouchableOpacity
-            onPress={() => router.canGoBack() ? router.back() : router.replace('/admin-panel')}
-            className="w-10 h-10 bg-[#16161A] border border-gray-800 rounded-full items-center justify-center mr-3 web-hover-button"
-          >
+            onPress={() => (router.canGoBack() ? router.back() : router.replace('/admin-panel'))}
+            className="web-hover-button mr-3 h-10 w-10 items-center justify-center rounded-full border border-gray-800 bg-[#16161A]">
             <MaterialCommunityIcons name="arrow-left" size={20} color="white" />
           </TouchableOpacity>
           <View>
             <Text className="text-xl font-bold text-white">Categories</Text>
-            <Text className="text-gray-500 text-xs mt-0.5">Manage event categories & icons</Text>
+            <Text className="mt-0.5 text-xs text-gray-500">Manage event categories & icons</Text>
           </View>
         </View>
-        
+
         <TouchableOpacity
           onPress={() => setShowAddForm(!showAddForm)}
-          className="w-10 h-10 bg-[#16161A] border border-gray-800 rounded-full items-center justify-center"
-        >
+          className="h-10 w-10 items-center justify-center rounded-full border border-gray-800 bg-[#16161A]">
           <MaterialCommunityIcons name="plus" size={20} color="white" />
         </TouchableOpacity>
       </View>
 
       {/* Add form */}
       {showAddForm && (
-        <View className="mx-4 bg-[#16161A] border border-gray-800 rounded-2xl p-5 mb-6">
-          <Text className="text-white text-sm font-bold mb-3">Add Event Category</Text>
+        <View className="mx-4 mb-6 rounded-2xl border border-gray-800 bg-[#16161A] p-5">
+          <Text className="mb-3 text-sm font-bold text-white">Add Event Category</Text>
           <TextInput
             placeholder="Category Name"
             placeholderTextColor="#4B5563"
             value={newName}
             onChangeText={setNewName}
-            className="bg-[#1E1E24] border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm mb-3"
+            className="mb-3 rounded-xl border border-gray-800 bg-[#1E1E24] px-4 py-2.5 text-sm text-white"
           />
           <TextInput
             placeholder="Icon Name (e.g. music, trophy, cpu)"
             placeholderTextColor="#4B5563"
             value={newIcon}
             onChangeText={setNewIcon}
-            className="bg-[#1E1E24] border border-gray-800 rounded-xl px-4 py-2.5 text-white text-sm mb-4"
+            className="mb-4 rounded-xl border border-gray-800 bg-[#1E1E24] px-4 py-2.5 text-sm text-white"
           />
           <TouchableOpacity
             onPress={handleAddCategory}
-            className="bg-[#6366F1] py-3 rounded-xl items-center"
-          >
-            <Text className="text-white font-bold text-sm">Add Category</Text>
+            className="items-center rounded-xl bg-[#6366F1] py-3">
+            <Text className="text-sm font-bold text-white">Add Category</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -99,21 +92,26 @@ export default function CategoryManagementScreen() {
       {/* Category List */}
       <View className="px-4">
         {categories.map((category) => (
-          <View key={category.id} className="flex-row bg-[#16161A] border border-gray-800 rounded-2xl p-4 mb-3 items-center justify-between">
+          <View
+            key={category.id}
+            className="mb-3 flex-row items-center justify-between rounded-2xl border border-gray-800 bg-[#16161A] p-4">
             <View className="flex-row items-center">
-              <View className="w-9 h-9 bg-[#1E1E24] rounded-lg items-center justify-center mr-3">
-                <MaterialCommunityIcons name={(category.icon || 'tag-outline') as any} size={18} color="#9CA3AF" />
+              <View className="mr-3 h-9 w-9 items-center justify-center rounded-lg bg-[#1E1E24]">
+                <MaterialCommunityIcons
+                  name={(category.icon || 'tag-outline') as any}
+                  size={18}
+                  color="#9CA3AF"
+                />
               </View>
               <View>
-                <Text className="text-white text-sm font-bold">{category.name}</Text>
-                <Text className="text-gray-500 text-xs mt-0.5">{category.count} events</Text>
+                <Text className="text-sm font-bold text-white">{category.name}</Text>
+                <Text className="mt-0.5 text-xs text-gray-500">{category.count} events</Text>
               </View>
             </View>
 
             <TouchableOpacity
               onPress={() => handleDelete(category.id, category.name)}
-              className="w-8 h-8 bg-red-500/10 rounded-lg items-center justify-center"
-            >
+              className="h-8 w-8 items-center justify-center rounded-lg bg-red-500/10">
               <MaterialCommunityIcons name="trash-can-outline" size={16} color="#EF4444" />
             </TouchableOpacity>
           </View>

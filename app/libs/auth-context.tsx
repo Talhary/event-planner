@@ -18,13 +18,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = async (email: string, role: 'Attendee' | 'Organizer' | 'Admin' = 'Attendee') => {
     let name = 'Alex Johnson';
-    let avatar = 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80';
+    let avatar =
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80';
     if (role === 'Organizer') {
       name = 'Sofia Rivera';
-      avatar = 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=60';
+      avatar =
+        'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=60';
     } else if (role === 'Admin') {
       name = 'Admin Director';
-      avatar = 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=60';
+      avatar =
+        'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=60';
     }
     setUser({ email, role, name, avatar });
   };
@@ -33,11 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   };
 
-  return (
-    <AuthContext.Provider value={{ user, signOut, signIn }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, signOut, signIn }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
@@ -47,4 +46,3 @@ export function useAuth() {
   }
   return context;
 }
-

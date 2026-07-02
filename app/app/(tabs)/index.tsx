@@ -24,51 +24,60 @@ export default function HomeBrowseEvents() {
     return <Redirect href="/admin-panel" />;
   }
 
-  const upcomingEvents = EVENTS.filter(e => e.id === 'neon-nights' || e.id === 'future-work');
-  const nearbyEvents = EVENTS.filter(e => e.id === 'react-workshop' || e.id === 'street-food' || e.id === 'sketching-walk');
+  const upcomingEvents = EVENTS.filter((e) => e.id === 'neon-nights' || e.id === 'future-work');
+  const nearbyEvents = EVENTS.filter(
+    (e) => e.id === 'react-workshop' || e.id === 'street-food' || e.id === 'sketching-walk'
+  );
 
-  const filteredUpcoming = selectedCategory === 'All' 
-    ? upcomingEvents 
-    : upcomingEvents.filter(e => e.category.toLowerCase() === selectedCategory.toLowerCase());
+  const filteredUpcoming =
+    selectedCategory === 'All'
+      ? upcomingEvents
+      : upcomingEvents.filter((e) => e.category.toLowerCase() === selectedCategory.toLowerCase());
 
   return (
-    <ScrollView className="flex-1 bg-[#0F0F12] pt-12 web-fade-in-up" showsVerticalScrollIndicator={false}>
+    <ScrollView
+      className="web-fade-in-up flex-1 bg-[#0F0F12] pt-12"
+      showsVerticalScrollIndicator={false}>
       {/* Header */}
-      <View className="flex-row justify-between items-center px-4 mb-6">
+      <View className="mb-6 flex-row items-center justify-between px-4">
         <View>
           <TouchableOpacity className="flex-row items-center">
             <MaterialCommunityIcons name="map-marker" size={16} color="#6366F1" />
-            <Text className="text-gray-400 text-xs ml-1 font-medium">New York</Text>
+            <Text className="ml-1 text-xs font-medium text-gray-400">New York</Text>
             <MaterialCommunityIcons name="chevron-down" size={16} color="white" />
           </TouchableOpacity>
-          <Text className="text-2xl font-bold text-white mt-1">Discover Events</Text>
+          <Text className="mt-1 text-2xl font-bold text-white">Discover Events</Text>
         </View>
         <TouchableOpacity onPress={() => router.push('/profile')}>
-          <Image 
-            source={{ uri: user.avatar || 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80' }} 
-            className="w-10 h-10 rounded-full border border-gray-800"
+          <Image
+            source={{
+              uri:
+                user.avatar ||
+                'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80',
+            }}
+            className="h-10 w-10 rounded-full border border-gray-800"
           />
         </TouchableOpacity>
       </View>
 
-
       {/* Search Input */}
-      <View className="px-4 mb-6 flex-row space-x-2 items-center">
-        <View className="flex-1 flex-row items-center bg-[#16161A] px-3 py-2.5 rounded-xl border border-gray-800">
+      <View className="mb-6 flex-row items-center space-x-2 px-4">
+        <View className="flex-1 flex-row items-center rounded-xl border border-gray-800 bg-[#16161A] px-3 py-2.5">
           <MaterialCommunityIcons name="magnify" size={20} color="#9CA3AF" />
           <TextInput
             placeholder="Search events, places..."
             placeholderTextColor="#6B7280"
-            className="flex-1 text-white ml-2 py-0 text-sm"
+            className="ml-2 flex-1 py-0 text-sm text-white"
             value={searchQuery}
             onChangeText={setSearchQuery}
-            onSubmitEditing={() => router.push({ pathname: '/search', params: { query: searchQuery } })}
+            onSubmitEditing={() =>
+              router.push({ pathname: '/search', params: { query: searchQuery } })
+            }
           />
         </View>
-        <TouchableOpacity 
+        <TouchableOpacity
           onPress={() => router.push('/search')}
-          className="w-11 h-11 bg-[#16161A] border border-gray-800 rounded-xl items-center justify-center ml-2"
-        >
+          className="ml-2 h-11 w-11 items-center justify-center rounded-xl border border-gray-800 bg-[#16161A]">
           <MaterialCommunityIcons name="tune" size={20} color="white" />
         </TouchableOpacity>
       </View>
@@ -76,24 +85,39 @@ export default function HomeBrowseEvents() {
       {/* Categories Horizontal Scroll */}
       <View className="mb-6">
         <ScrollView horizontal showsHorizontalScrollIndicator={false} className="pl-4">
-          <TouchableOpacity 
+          <TouchableOpacity
             onPress={() => setSelectedCategory('All')}
-            className={`px-5 py-2.5 rounded-full mr-2 flex-row items-center web-hover-tab ${selectedCategory === 'All' ? 'bg-[#6366F1]' : 'bg-[#16161A] border border-gray-800'}`}
-          >
+            className={`web-hover-tab mr-2 flex-row items-center rounded-full px-5 py-2.5 ${selectedCategory === 'All' ? 'bg-[#6366F1]' : 'border border-gray-800 bg-[#16161A]'}`}>
             <MaterialCommunityIcons name="grid" size={14} color="white" className="mr-1" />
-            <Text className="text-white text-xs font-semibold ml-1">All</Text>
+            <Text className="ml-1 text-xs font-semibold text-white">All</Text>
           </TouchableOpacity>
           {CATEGORIES.slice(0, 5).map((category) => {
             const isSelected = selectedCategory === category.name;
-            const iconName = category.id === 'music' ? 'music' : category.id === 'tech' ? 'memory' : category.id === 'sports' ? 'trophy' : category.id === 'food' ? 'food-fork-drink' : 'palette';
+            const iconName =
+              category.id === 'music'
+                ? 'music'
+                : category.id === 'tech'
+                  ? 'memory'
+                  : category.id === 'sports'
+                    ? 'trophy'
+                    : category.id === 'food'
+                      ? 'food-fork-drink'
+                      : 'palette';
             return (
-              <TouchableOpacity 
+              <TouchableOpacity
                 key={category.id}
                 onPress={() => setSelectedCategory(category.name)}
-                className={`px-5 py-2.5 rounded-full mr-2 flex-row items-center web-hover-tab ${isSelected ? 'bg-[#6366F1]' : 'bg-[#16161A] border border-gray-800'}`}
-              >
-                <MaterialCommunityIcons name={iconName as any} size={14} color={isSelected ? 'white' : '#9CA3AF'} className="mr-1" />
-                <Text className={`text-xs font-semibold ml-1 ${isSelected ? 'text-white' : 'text-gray-400'}`}>{category.name}</Text>
+                className={`web-hover-tab mr-2 flex-row items-center rounded-full px-5 py-2.5 ${isSelected ? 'bg-[#6366F1]' : 'border border-gray-800 bg-[#16161A]'}`}>
+                <MaterialCommunityIcons
+                  name={iconName as any}
+                  size={14}
+                  color={isSelected ? 'white' : '#9CA3AF'}
+                  className="mr-1"
+                />
+                <Text
+                  className={`ml-1 text-xs font-semibold ${isSelected ? 'text-white' : 'text-gray-400'}`}>
+                  {category.name}
+                </Text>
               </TouchableOpacity>
             );
           })}
@@ -101,53 +125,58 @@ export default function HomeBrowseEvents() {
       </View>
 
       {/* Upcoming Events Section */}
-      <View className="px-4 mb-6">
-        <View className="flex-row justify-between items-center mb-4">
+      <View className="mb-6 px-4">
+        <View className="mb-4 flex-row items-center justify-between">
           <Text className="text-lg font-bold text-white">Upcoming Events</Text>
           <TouchableOpacity onPress={() => router.push('/search')}>
-            <Text className="text-[#6366F1] text-xs font-semibold">See all</Text>
+            <Text className="text-xs font-semibold text-[#6366F1]">See all</Text>
           </TouchableOpacity>
         </View>
 
         {filteredUpcoming.map((item) => (
-          <TouchableOpacity 
-            key={item.id} 
-            className="bg-[#16161A] border border-gray-800 rounded-2xl overflow-hidden mb-4 web-hover-card"
-            onPress={() => router.push(`/event-details/${item.id}`)}
-          >
-            <Image source={{ uri: item.image }} className="w-full h-48" />
-            
+          <TouchableOpacity
+            key={item.id}
+            className="web-hover-card mb-4 overflow-hidden rounded-2xl border border-gray-800 bg-[#16161A]"
+            onPress={() => router.push(`/event-details/${item.id}`)}>
+            <Image source={{ uri: item.image }} className="h-48 w-full" />
+
             {/* Category and Price tags absolute over image */}
-            <View className="absolute top-3 left-3 bg-[#6366F1] px-3 py-1 rounded-full">
-              <Text className="text-white text-[10px] font-bold">{item.category}</Text>
+            <View className="absolute left-3 top-3 rounded-full bg-[#6366F1] px-3 py-1">
+              <Text className="text-[10px] font-bold text-white">{item.category}</Text>
             </View>
-            <View className={`absolute top-3 right-3 px-3 py-1 rounded-full ${item.price === 0 ? 'bg-[#10B981]' : 'bg-[#F59E0B]'}`}>
-              <Text className="text-white text-[10px] font-bold">{item.price === 0 ? 'Free' : `$${item.price}`}</Text>
+            <View
+              className={`absolute right-3 top-3 rounded-full px-3 py-1 ${item.price === 0 ? 'bg-[#10B981]' : 'bg-[#F59E0B]'}`}>
+              <Text className="text-[10px] font-bold text-white">
+                {item.price === 0 ? 'Free' : `$${item.price}`}
+              </Text>
             </View>
 
             <View className="p-4">
-              <Text className="text-base font-bold text-white mb-2">{item.title}</Text>
-              
-              <View className="flex-row items-center mb-1">
+              <Text className="mb-2 text-base font-bold text-white">{item.title}</Text>
+
+              <View className="mb-1 flex-row items-center">
                 <MaterialCommunityIcons name="calendar" size={14} color="#9CA3AF" />
-                <Text className="text-gray-400 text-xs ml-1.5">{item.date} · {item.time.split(' - ')[0]}</Text>
+                <Text className="ml-1.5 text-xs text-gray-400">
+                  {item.date} · {item.time.split(' - ')[0]}
+                </Text>
               </View>
 
-              <View className="flex-row items-center mb-3">
+              <View className="mb-3 flex-row items-center">
                 <MaterialCommunityIcons name="map-marker" size={14} color="#9CA3AF" />
-                <Text className="text-gray-400 text-xs ml-1.5" numberOfLines={1}>{item.location}</Text>
+                <Text className="ml-1.5 text-xs text-gray-400" numberOfLines={1}>
+                  {item.location}
+                </Text>
               </View>
 
-              <View className="flex-row justify-between items-center pt-2 border-t border-gray-800">
+              <View className="flex-row items-center justify-between border-t border-gray-800 pt-2">
                 <View className="flex-row items-center">
                   <MaterialCommunityIcons name="account-multiple" size={14} color="#9CA3AF" />
-                  <Text className="text-gray-400 text-xs ml-1.5">{item.attendeesCount} going</Text>
+                  <Text className="ml-1.5 text-xs text-gray-400">{item.attendeesCount} going</Text>
                 </View>
-                <TouchableOpacity 
+                <TouchableOpacity
                   onPress={() => router.push(`/event-details/${item.id}`)}
-                  className="bg-[#6366F1] px-4 py-1.5 rounded-lg web-hover-button"
-                >
-                  <Text className="text-white text-xs font-semibold">RSVP</Text>
+                  className="web-hover-button rounded-lg bg-[#6366F1] px-4 py-1.5">
+                  <Text className="text-xs font-semibold text-white">RSVP</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -156,56 +185,61 @@ export default function HomeBrowseEvents() {
       </View>
 
       {/* Happening tonight banner */}
-      <TouchableOpacity 
-        className="mx-4 bg-[#1E1E24] border border-gray-800 rounded-xl p-4 mb-6 flex-row items-center justify-between web-hover-card"
-        onPress={() => router.push('/search')}
-      >
-        <View className="flex-row items-center flex-1 pr-4">
-          <View className="w-10 h-10 bg-[#6366F1]/10 rounded-full items-center justify-center mr-3">
+      <TouchableOpacity
+        className="web-hover-card mx-4 mb-6 flex-row items-center justify-between rounded-xl border border-gray-800 bg-[#1E1E24] p-4"
+        onPress={() => router.push('/search')}>
+        <View className="flex-1 flex-row items-center pr-4">
+          <View className="mr-3 h-10 w-10 items-center justify-center rounded-full bg-[#6366F1]/10">
             <MaterialCommunityIcons name="flash" size={20} color="#6366F1" />
           </View>
           <View className="flex-1">
-            <Text className="text-white text-sm font-semibold">3 events happening tonight</Text>
-            <Text className="text-gray-400 text-xs mt-0.5">Within 5 miles from you</Text>
+            <Text className="text-sm font-semibold text-white">3 events happening tonight</Text>
+            <Text className="mt-0.5 text-xs text-gray-400">Within 5 miles from you</Text>
           </View>
         </View>
         <MaterialCommunityIcons name="chevron-right" size={20} color="white" />
       </TouchableOpacity>
 
       {/* Nearby You Section */}
-      <View className="px-4 mb-6">
-        <View className="flex-row justify-between items-center mb-4">
+      <View className="mb-6 px-4">
+        <View className="mb-4 flex-row items-center justify-between">
           <Text className="text-lg font-bold text-white">Nearby You</Text>
           <TouchableOpacity onPress={() => router.push('/search')}>
-            <Text className="text-[#6366F1] text-xs font-semibold">See all</Text>
+            <Text className="text-xs font-semibold text-[#6366F1]">See all</Text>
           </TouchableOpacity>
         </View>
 
         {nearbyEvents.map((item) => (
-          <TouchableOpacity 
-            key={item.id} 
-            className="flex-row bg-[#16161A] border border-gray-800 rounded-xl p-3 mb-3 web-hover-card"
-            onPress={() => router.push(`/event-details/${item.id}`)}
-          >
-            <Image source={{ uri: item.image }} className="w-20 h-20 rounded-lg" />
-            <View className="flex-1 ml-3 justify-between py-0.5">
+          <TouchableOpacity
+            key={item.id}
+            className="web-hover-card mb-3 flex-row rounded-xl border border-gray-800 bg-[#16161A] p-3"
+            onPress={() => router.push(`/event-details/${item.id}`)}>
+            <Image source={{ uri: item.image }} className="h-20 w-20 rounded-lg" />
+            <View className="ml-3 flex-1 justify-between py-0.5">
               <View>
-                <View className="flex-row justify-between items-center">
-                  <Text className="text-gray-500 text-[10px] font-bold uppercase">{item.category}</Text>
-                  <Text className={`text-xs font-bold ${item.price === 0 ? 'text-[#10B981]' : 'text-[#F59E0B]'}`}>
+                <View className="flex-row items-center justify-between">
+                  <Text className="text-[10px] font-bold uppercase text-gray-500">
+                    {item.category}
+                  </Text>
+                  <Text
+                    className={`text-xs font-bold ${item.price === 0 ? 'text-[#10B981]' : 'text-[#F59E0B]'}`}>
                     {item.price === 0 ? 'Free' : `$${item.price}`}
                   </Text>
                 </View>
-                <Text className="text-white text-sm font-bold mt-1" numberOfLines={1}>{item.title}</Text>
+                <Text className="mt-1 text-sm font-bold text-white" numberOfLines={1}>
+                  {item.title}
+                </Text>
               </View>
               <View>
                 <View className="flex-row items-center">
                   <MaterialCommunityIcons name="calendar" size={12} color="#9CA3AF" />
-                  <Text className="text-gray-400 text-[11px] ml-1">{item.date}</Text>
+                  <Text className="ml-1 text-[11px] text-gray-400">{item.date}</Text>
                 </View>
-                <View className="flex-row items-center mt-0.5">
+                <View className="mt-0.5 flex-row items-center">
                   <MaterialCommunityIcons name="map-marker" size={12} color="#9CA3AF" />
-                  <Text className="text-gray-400 text-[11px] ml-1" numberOfLines={1}>{item.location.split(',')[0]}</Text>
+                  <Text className="ml-1 text-[11px] text-gray-400" numberOfLines={1}>
+                    {item.location.split(',')[0]}
+                  </Text>
                 </View>
               </View>
             </View>
@@ -214,8 +248,8 @@ export default function HomeBrowseEvents() {
       </View>
 
       {/* Browse by vibe */}
-      <View className="px-4 mb-16">
-        <Text className="text-lg font-bold text-white mb-4">Browse by vibe</Text>
+      <View className="mb-16 px-4">
+        <Text className="mb-4 text-lg font-bold text-white">Browse by vibe</Text>
         <View className="flex-row flex-wrap gap-3">
           {[
             { name: 'Free Events', icon: 'tag-outline' },
@@ -223,17 +257,16 @@ export default function HomeBrowseEvents() {
             { name: 'Online', icon: 'web' },
             { name: 'Most Popular', icon: 'fire' },
             { name: 'New Nearby', icon: 'send-outline' },
-            { name: 'Trending', icon: 'trending-up' }
+            { name: 'Trending', icon: 'trending-up' },
           ].map((vibe, idx) => (
-            <TouchableOpacity 
+            <TouchableOpacity
               key={idx}
-              className="bg-[#16161A] border border-gray-800 rounded-xl p-4 w-[47%] items-center web-hover-card"
-              onPress={() => router.push({ pathname: '/search', params: { filter: vibe.name } })}
-            >
-              <View className="w-10 h-10 bg-[#1E1E24] rounded-full items-center justify-center mb-2">
+              className="web-hover-card w-[47%] items-center rounded-xl border border-gray-800 bg-[#16161A] p-4"
+              onPress={() => router.push({ pathname: '/search', params: { filter: vibe.name } })}>
+              <View className="mb-2 h-10 w-10 items-center justify-center rounded-full bg-[#1E1E24]">
                 <MaterialCommunityIcons name={vibe.icon as any} size={20} color="#9CA3AF" />
               </View>
-              <Text className="text-white text-xs font-semibold text-center">{vibe.name}</Text>
+              <Text className="text-center text-xs font-semibold text-white">{vibe.name}</Text>
             </TouchableOpacity>
           ))}
         </View>
