@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fix web browser autocomplete auto-fill background and text color */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #16161A inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+input {
+    outline: none !important;
+    background-color: transparent !important;
+}
+
+/* Premium Web Animations & Hover Transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(99, 102, 241, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.web-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.web-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.web-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.web-shimmer {
+  background: linear-gradient(90deg, #16161A 25%, #24242C 50%, #16161A 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.web-hover-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.web-hover-button {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@media (hover: hover) {
+  .web-hover-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.6) !important;
+    border-color: rgba(99, 102, 241, 0.35) !important;
+  }
+  
+  .web-hover-button:hover {
+    transform: scale(1.02) !important;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3) !important;
+    filter: brightness(1.08) !important;
+  }
+  
+  .web-hover-button:active {
+    transform: scale(0.98) !important;
+  }
+  
+  .web-hover-tab:hover {
+    background-color: rgba(99, 102, 241, 0.1) !important;
+    transform: scale(1.02) !important;
+  }
+}
+
